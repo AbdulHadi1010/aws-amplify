@@ -102,6 +102,34 @@
   --animate-scrollcue: scrollcue 1.6s ease-in-out infinite;
 }
 
+/* GPU-cheap ambient blob drift (transform only). */
+.blob-drift {
+  animation: blobDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.blob-drift-2 {
+  animation: blobDrift2 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes blobDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(8vw, 6vh, 0) scale(1.15);
+  }
+}
+
+@keyframes blobDrift2 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(-7vw, -5vh, 0) scale(0.95);
+  }
+}
+
 @keyframes scrollcue {
   0% {
     transform: translateY(0);
@@ -185,10 +213,37 @@
   content: '';
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 60;
   pointer-events: none;
-  opacity: 0.04;
+  opacity: 0.018;
+  mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Vibrant gradient-border card: brand hairline that brightens on hover. */
+.gcard {
+  position: relative;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.02) 40%
+  );
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.gcard__inner {
+  border-radius: 17px;
+  height: 100%;
+  background: linear-gradient(180deg, #16172100, #161721) , #121219;
+  background-blend-mode: normal;
+}
+
+.gcard:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(160deg, var(--coral), var(--violet));
+  box-shadow: 0 24px 60px -20px rgba(124, 92, 255, 0.55);
 }
 
 /* ============================================================

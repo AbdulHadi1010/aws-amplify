@@ -1,36 +1,24 @@
-import FractalDotGrid from '@/components/ui/bg-animated-fractal-dot-grid'
-import { useReducedMotion } from '@/hooks/useReducedMotion'
-
-/**
- * Fixed ambient backdrop: two blurred brand blobs plus a calm animated
- * fractal dot grid. The dot grid is skipped under reduced motion.
- */
+// Ambient backdrop: deep ink base, a static rich gradient wash, and a few
+// blurred brand blobs that drift via GPU transforms (cheap — no per-frame
+// repaints). Motion is disabled under prefers-reduced-motion via CSS.
 export default function Background() {
-  const reduced = useReducedMotion()
-
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {/* Ambient gradient blobs */}
-      <div className="absolute -left-[10vw] -top-[12vw] aspect-square w-[60vw] max-w-3xl rounded-full bg-[radial-gradient(circle,var(--coral),transparent_65%)] opacity-30 blur-[120px]" />
-      <div className="absolute right-[-14vw] top-[40vh] aspect-square w-[60vw] max-w-3xl rounded-full bg-[radial-gradient(circle,var(--violet),transparent_65%)] opacity-30 blur-[120px]" />
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-ink">
+      {/* Static colour wash */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(60% 50% at 15% 5%, rgba(255,107,74,0.28) 0%, transparent 60%), radial-gradient(55% 50% at 90% 30%, rgba(124,92,255,0.30) 0%, transparent 60%), radial-gradient(60% 55% at 50% 100%, rgba(124,92,255,0.20) 0%, transparent 55%)',
+        }}
+      />
 
-      {/* Animated dot field */}
-      {!reduced && (
-        <div className="absolute inset-0 opacity-60">
-          <FractalDotGrid
-            dotSize={2}
-            dotSpacing={34}
-            dotOpacity={0.18}
-            waveIntensity={3}
-            waveRadius={180}
-            dotColor="rgba(124, 92, 255, 1)"
-            glowColor="rgba(255, 107, 74, 1)"
-            enableNoise={false}
-            enableMouseGlow={false}
-            initialPerformance="low"
-          />
-        </div>
-      )}
+      {/* Drifting blobs */}
+      <div className="blob-drift absolute -left-[12vw] -top-[14vw] size-[46vw] max-w-[680px] rounded-full bg-[radial-gradient(circle,var(--coral),transparent_62%)] opacity-50 blur-[110px]" />
+      <div className="blob-drift-2 absolute right-[-14vw] top-[34vh] size-[46vw] max-w-[680px] rounded-full bg-[radial-gradient(circle,var(--violet),transparent_62%)] opacity-50 blur-[110px]" />
+
+      {/* Edge vignette for legibility */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,transparent_0%,rgba(10,10,15,0.5)_72%,rgba(10,10,15,0.92)_100%)]" />
     </div>
   )
 }

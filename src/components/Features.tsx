@@ -1,11 +1,5 @@
 import { Rocket, Database, ShieldCheck, FolderUp, Zap, Globe } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import {
-  TextureCard,
-  TextureCardContent,
-  TextureCardHeader,
-  TextureCardTitle,
-} from '@/components/ui/texture-card'
 import { useReveal } from '@/hooks/useReveal'
 
 type Feature = {
@@ -79,20 +73,18 @@ export default function Features() {
 
         <div className="mt-14 grid grid-cols-2 gap-5 max-[860px]:grid-cols-1">
           {FEATURES.map(({ icon: Icon, title, body }) => (
-            <div key={title} data-reveal>
-              <TextureCard className="h-full transition-transform duration-300 hover:-translate-y-1.5">
-                <TextureCardHeader className="px-6 pt-6">
-                  <span className="grad-bg mb-4 inline-flex size-11 items-center justify-center rounded-xl text-white shadow-[0_8px_20px_rgba(124,92,255,0.35)]">
-                    <Icon className="size-5" strokeWidth={2} />
-                  </span>
-                  <TextureCardTitle className="pl-0 text-foreground">
-                    {title}
-                  </TextureCardTitle>
-                </TextureCardHeader>
-                <TextureCardContent className="px-6 pb-6 pt-2">
-                  <p className="text-[0.98rem] text-muted-foreground">{body}</p>
-                </TextureCardContent>
-              </TextureCard>
+            <div key={title} data-reveal className="gcard h-full">
+              <div className="gcard__inner flex h-full flex-col p-7">
+                <span className="grad-bg mb-5 inline-flex size-12 items-center justify-center rounded-xl text-white shadow-[0_10px_24px_-6px_rgba(255,107,74,0.6)]">
+                  <Icon className="size-[22px]" strokeWidth={2} />
+                </span>
+                <h3 className="text-[1.25rem] font-semibold text-foreground">
+                  {title}
+                </h3>
+                <p className="mt-2.5 text-[0.98rem] leading-relaxed text-muted-foreground">
+                  {body}
+                </p>
+              </div>
             </div>
           ))}
         </div>

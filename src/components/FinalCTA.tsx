@@ -1,5 +1,5 @@
 import { ArrowUp } from 'lucide-react'
-import { BgAnimateButton } from '@/components/ui/bg-animate-button'
+import { BorderBeamButton } from '@/components/ui/border-beam-button'
 import { useReveal } from '@/hooks/useReveal'
 
 export default function FinalCTA() {
@@ -31,19 +31,16 @@ export default function FinalCTA() {
           URL. The infrastructure is handled — you stay in your codebase.
         </p>
         <div data-reveal className="mt-9">
-          <BgAnimateButton
-            gradient="brand"
-            animation="spin"
-            rounded="full"
+          <BorderBeamButton
+            colorVariant="sunset"
+            beamSize="md"
             size="lg"
             onClick={toTop}
-            className="inline-flex items-center gap-2"
+            className="gap-2 rounded-xl bg-[linear-gradient(120deg,var(--coral),var(--violet))] px-7 text-[0.95rem] font-semibold text-white hover:opacity-95"
           >
-            <span className="inline-flex items-center gap-2">
-              <ArrowUp className="size-4" />
-              Back to top
-            </span>
-          </BgAnimateButton>
+            <ArrowUp className="size-4" />
+            Back to top
+          </BorderBeamButton>
         </div>
       </div>
     </section>

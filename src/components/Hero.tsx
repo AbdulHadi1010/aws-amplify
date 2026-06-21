@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
-import { BgAnimateButton } from '@/components/ui/bg-animate-button'
-import { TextureButton } from '@/components/ui/texture-button'
+import { BorderBeamButton } from '@/components/ui/border-beam-button'
 import { BrowserWindow } from '@/components/ui/mock-browser-window'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
@@ -66,23 +65,21 @@ export default function Hero() {
             your backend, and serves it on a global CDN — every push redeploys.
           </p>
           <div data-hero className="mt-9 flex flex-wrap items-center gap-3.5">
-            <BgAnimateButton
-              gradient="brand"
-              animation="spin"
-              rounded="full"
+            <BorderBeamButton
+              colorVariant="sunset"
+              beamSize="md"
               size="lg"
+              className="rounded-xl bg-[linear-gradient(120deg,var(--coral),var(--violet))] px-7 text-[0.95rem] font-semibold text-white hover:opacity-95"
               onClick={() => scrollToId('deploy')}
             >
               See the deploy path
-            </BgAnimateButton>
-            <TextureButton
-              variant="minimal"
-              size="lg"
-              className="w-auto"
+            </BorderBeamButton>
+            <button
               onClick={() => scrollToId('idea')}
+              className="rounded-xl border border-white/15 bg-white/[0.03] px-6 py-[0.7rem] text-[0.95rem] font-semibold text-foreground transition hover:border-white/30 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               How it works
-            </TextureButton>
+            </button>
           </div>
         </div>
 
