@@ -1,6 +1,7 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Pipeline from './components/Pipeline'
+import ArchitectureDiagram from './components/ArchitectureDiagram'
 import Features from './components/Features'
 import Generations from './components/Generations'
 import DeploySteps from './components/DeploySteps'
