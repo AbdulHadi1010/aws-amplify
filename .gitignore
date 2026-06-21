@@ -22,6 +22,11 @@ dist-ssr
 *.sln
 *.sw?
 
+# TS build artifacts (tsc -b composite emit)
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
 # Amplify
 .amplify
 amplify_outputs*
